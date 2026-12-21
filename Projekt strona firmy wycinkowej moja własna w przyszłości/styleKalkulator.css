@@ -1,0 +1,425 @@
+/* ══ KALKULATOR ══ */
+
+.kalk-page .navbar {
+  background: var(--czarny);
+  border-bottom: 1px solid var(--szary2);
+}
+.kalk-back {
+  font-family: var(--font-d);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--szary);
+  margin-left: auto;
+  margin-right: 16px;
+  transition: color 0.2s;
+}
+.kalk-back:hover {
+  color: var(--bialy);
+}
+
+.kalk-main {
+  padding-top: 100px;
+  padding-bottom: 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 32px;
+  align-items: start;
+  min-height: unset;
+}
+
+.kalk-panel {
+  background: var(--grafit);
+  border: 1px solid var(--szary2);
+  border-radius: 20px;
+  padding: 32px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* PROGRESS */
+.progress-bar {
+  display: flex;
+  align-items: center;
+}
+.progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.progress-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--grafit2);
+  border: 2px solid var(--szary2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-d);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--szary);
+  transition: all 0.3s;
+}
+.progress-step.aktywny .progress-dot,
+.progress-step.zrobiony .progress-dot {
+  background: var(--akcent);
+  border-color: var(--akcent);
+  color: #000;
+}
+.progress-step span {
+  font-family: var(--font-d);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--szary);
+}
+.progress-step.aktywny span {
+  color: var(--akcent);
+}
+.progress-step.zrobiony span {
+  color: var(--bialy);
+}
+.progress-linia {
+  flex: 1;
+  height: 2px;
+  background: var(--szary2);
+  margin: 0 6px;
+  margin-bottom: 20px;
+  transition: background 0.3s;
+}
+.progress-linia.aktywna {
+  background: var(--akcent);
+}
+
+/* KROKI */
+.krok {
+  display: none;
+  flex-direction: column;
+  gap: 20px;
+}
+.krok.aktywny {
+  display: flex;
+}
+.krok-tytul {
+  font-family: var(--font-d);
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--bialy);
+  line-height: 1;
+}
+.krok-tytul span {
+  color: var(--akcent);
+}
+.krok-podtytul {
+  font-size: 13px;
+  color: var(--szary);
+  margin-top: -12px;
+}
+
+/* POLA */
+.pole {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pole-label {
+  font-family: var(--font-d);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--szary);
+}
+
+/* KARTY */
+.opcje-karty {
+  display: grid;
+  gap: 10px;
+}
+.opcje-karty.col3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.opcje-karty.col4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.karta-opcja {
+  background: var(--grafit2);
+  border: 2px solid var(--szary2);
+  border-radius: 12px;
+  padding: 14px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    transform 0.15s;
+  text-align: center;
+  user-select: none;
+}
+.karta-opcja:hover {
+  border-color: var(--akcent);
+  transform: translateY(-2px);
+}
+.karta-opcja.wybrana {
+  border-color: var(--akcent);
+  background: rgba(255, 107, 0, 0.1);
+}
+.karta-ikona {
+  font-size: 22px;
+  line-height: 1;
+}
+.karta-tekst {
+  font-family: var(--font-d);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--bialy);
+  line-height: 1.2;
+}
+.karta-przyklad {
+  font-size: 11px;
+  color: var(--akcent);
+  font-weight: 600;
+}
+
+/* ILOŚĆ */
+.ilosc-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ilosc-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 2px solid var(--szary2);
+  background: var(--grafit2);
+  color: var(--bialy);
+  font-size: 22px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s;
+}
+.ilosc-btn:hover {
+  border-color: var(--akcent);
+}
+#iloscWartosc {
+  width: 64px;
+  height: 44px;
+  text-align: center;
+  background: var(--grafit2);
+  border: 2px solid var(--szary2);
+  border-radius: 10px;
+  color: var(--bialy);
+  font-family: var(--font-d);
+  font-size: 22px;
+  font-weight: 700;
+}
+#iloscWartosc:focus {
+  outline: none;
+  border-color: var(--akcent);
+}
+
+/* WYNIK */
+.wynik-box {
+  background: var(--grafit2);
+  border: 2px solid var(--akcent);
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+}
+.wynik-etykieta {
+  font-family: var(--font-d);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--szary);
+  margin-bottom: 8px;
+}
+.wynik-cena {
+  display: block;
+  font-family: var(--font-d);
+  font-size: 52px;
+  font-weight: 900;
+  color: var(--akcent);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.wynik-opis {
+  font-size: 12px;
+  color: var(--szary);
+  line-height: 1.5;
+}
+
+/* INPUTY */
+.kalk-input {
+  width: 100%;
+  background: var(--grafit2);
+  border: 2px solid var(--szary2);
+  border-radius: 10px;
+  color: var(--bialy);
+  font-family: var(--font-b);
+  font-size: 15px;
+  padding: 12px 16px;
+  margin-top: 8px;
+  display: block;
+  transition: border-color 0.2s;
+}
+.kalk-input:focus {
+  outline: none;
+  border-color: var(--akcent);
+}
+.kalk-input::placeholder {
+  color: var(--szary);
+}
+
+/* PRZYCISKI */
+.nav-przyciski {
+  display: flex;
+  gap: 10px;
+  padding-top: 4px;
+}
+.btn-dalej {
+  flex: 1;
+  background: var(--akcent);
+  color: #000;
+  border: none;
+  border-radius: 10px;
+  font-family: var(--font-d);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 14px 20px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-dalej:hover {
+  background: var(--akcent-jasny);
+}
+.btn-wstecz {
+  background: var(--grafit2);
+  color: var(--szary);
+  border: 2px solid var(--szary2);
+  border-radius: 10px;
+  font-family: var(--font-d);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+.btn-wstecz:hover {
+  border-color: var(--bialy);
+  color: var(--bialy);
+}
+
+/* BOCZNE ZDJĘCIE */
+.kalk-zdjecie {
+  position: sticky;
+  top: 100px;
+  border-radius: 20px;
+  overflow: hidden;
+  height: 500px;
+}
+.kalk-zdjecie img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.kalk-zdjecie-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, transparent 55%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 28px;
+}
+.kalk-zdjecie-kicker {
+  font-family: var(--font-d);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--akcent);
+  margin-bottom: 8px;
+}
+.kalk-zdjecie-tekst {
+  font-size: 15px;
+  color: var(--bialy);
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+.kalk-tel-link {
+  font-family: var(--font-d);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--akcent);
+  text-decoration: none;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .kalk-main {
+    grid-template-columns: 1fr;
+    padding-top: 90px;
+  }
+  .kalk-zdjecie {
+    display: none;
+  }
+  .kalk-panel {
+    padding: 24px 18px;
+  }
+}
+@media (max-width: 520px) {
+  .opcje-karty.col4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .karta-opcja {
+    padding: 10px 6px;
+  }
+  .karta-ikona {
+    font-size: 18px;
+  }
+  .karta-tekst {
+    font-size: 11px;
+  }
+  .karta-przyklad {
+    font-size: 10px;
+  }
+  .krok-tytul {
+    font-size: 24px;
+  }
+  .wynik-cena {
+    font-size: 40px;
+  }
+}

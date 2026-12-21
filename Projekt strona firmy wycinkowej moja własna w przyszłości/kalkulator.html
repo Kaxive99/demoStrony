@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kalkulator wyceny — Sharma Wycinka</title>
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="styleStronaGlowna.css" />
+    <link rel="stylesheet" href="styleKalkulator.css" />
+  </head>
+  <body class="kalk-page">
+    <nav class="navbar scrolled" id="navbar">
+      <div class="nav-inner">
+        <a class="nav-logo" href="index.html">SHARMA<span>WYCINKA</span></a>
+        <a class="kalk-back" href="index.html">← Wróć na stronę</a>
+        <a class="nav-cta" href="tel:572063108">📞 572 063 108</a>
+      </div>
+    </nav>
+
+    <main class="kalk-main">
+      <div class="kalk-panel">
+        <div class="progress-bar">
+          <div class="progress-step aktywny" data-step="1">
+            <div class="progress-dot">1</div>
+            <span>Drzewo</span>
+          </div>
+          <div class="progress-linia"></div>
+          <div class="progress-step" data-step="2">
+            <div class="progress-dot">2</div>
+            <span>Warunki</span>
+          </div>
+          <div class="progress-linia"></div>
+          <div class="progress-step" data-step="3">
+            <div class="progress-dot">3</div>
+            <span>Usługi</span>
+          </div>
+          <div class="progress-linia"></div>
+          <div class="progress-step" data-step="4">
+            <div class="progress-dot">4</div>
+            <span>Wycena</span>
+          </div>
+        </div>
+
+        <div class="krok aktywny" id="krok1">
+          <h2 class="krok-tytul">Opisz <span>drzewo</span></h2>
+          <div class="pole">
+            <p class="pole-label">Rodzaj drzewa</p>
+            <div class="opcje-karty col3">
+              <div class="karta-opcja" data-group="rodzaj" data-value="miekkie">
+                <span class="karta-ikona">🍃</span>
+                <span class="karta-tekst">Miękkie liściaste</span>
+                <span class="karta-przyklad">topola, wierzba, lipa</span>
+              </div>
+              <div class="karta-opcja" data-group="rodzaj" data-value="twarde">
+                <span class="karta-ikona">🌳</span>
+                <span class="karta-tekst">Twarde liściaste</span>
+                <span class="karta-przyklad">dąb, buk, klon</span>
+              </div>
+              <div class="karta-opcja" data-group="rodzaj" data-value="iglaste">
+                <span class="karta-ikona">🌲</span>
+                <span class="karta-tekst">Iglaste</span>
+                <span class="karta-przyklad">świerk, sosna, jodła</span>
+              </div>
+            </div>
+          </div>
+          <div class="pole">
+            <p class="pole-label">Wysokość drzewa</p>
+            <div class="opcje-karty col4">
+              <div class="karta-opcja" data-group="wysokosc" data-value="0-5">
+                <span class="karta-ikona">🔹</span>
+                <span class="karta-tekst">do 5m</span>
+              </div>
+              <div class="karta-opcja" data-group="wysokosc" data-value="5-10">
+                <span class="karta-ikona">🔸</span>
+                <span class="karta-tekst">5–10m</span>
+              </div>
+              <div class="karta-opcja" data-group="wysokosc" data-value="10-15">
+                <span class="karta-ikona">🔶</span>
+                <span class="karta-tekst">10–15m</span>
+              </div>
+              <div class="karta-opcja" data-group="wysokosc" data-value="15+">
+                <span class="karta-ikona">🔴</span>
+                <span class="karta-tekst">ponad 15m</span>
+              </div>
+            </div>
+          </div>
+          <div class="pole">
+            <p class="pole-label">Ilość drzew</p>
+            <div class="ilosc-wrapper">
+              <button class="ilosc-btn" id="minusBtn" type="button">−</button>
+              <input
+                type="number"
+                id="iloscWartosc"
+                value="1"
+                min="1"
+                max="99"
+              />
+              <button class="ilosc-btn" id="plusBtn" type="button">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="krok" id="krok2">
+          <h2 class="krok-tytul">Warunki <span>terenu</span></h2>
+          <div class="pole">
+            <p class="pole-label">Odległość od budynku</p>
+            <div class="opcje-karty col3">
+              <div
+                class="karta-opcja"
+                data-group="odleglosc"
+                data-value="daleko"
+              >
+                <span class="karta-ikona">✅</span
+                ><span class="karta-tekst">Powyżej 10m</span>
+              </div>
+              <div
+                class="karta-opcja"
+                data-group="odleglosc"
+                data-value="blisko"
+              >
+                <span class="karta-ikona">⚠️</span
+                ><span class="karta-tekst">5–10m</span>
+              </div>
+              <div
+                class="karta-opcja"
+                data-group="odleglosc"
+                data-value="bardzo-blisko"
+              >
+                <span class="karta-ikona">🚨</span
+                ><span class="karta-tekst">Poniżej 5m</span>
+              </div>
+            </div>
+          </div>
+          <div class="pole">
+            <p class="pole-label">Rodzaj terenu</p>
+            <div class="opcje-karty col3">
+              <div class="karta-opcja" data-group="teren" data-value="plaski">
+                <span class="karta-ikona">⬜</span
+                ><span class="karta-tekst">Płaski</span>
+              </div>
+              <div class="karta-opcja" data-group="teren" data-value="skarpa">
+                <span class="karta-ikona">📐</span
+                ><span class="karta-tekst">Skarpa</span>
+              </div>
+              <div class="karta-opcja" data-group="teren" data-value="gorski">
+                <span class="karta-ikona">⛰️</span
+                ><span class="karta-tekst">Górski</span>
+              </div>
+            </div>
+          </div>
+          <div class="pole">
+            <p class="pole-label">Dostęp sprzętu</p>
+            <div class="opcje-karty col3">
+              <div
+                class="karta-opcja"
+                data-group="dostep"
+                data-value="swobodny"
+              >
+                <span class="karta-ikona">🚜</span
+                ><span class="karta-tekst">Swobodny</span>
+              </div>
+              <div
+                class="karta-opcja"
+                data-group="dostep"
+                data-value="ograniczony"
+              >
+                <span class="karta-ikona">🔧</span
+                ><span class="karta-tekst">Ograniczony</span>
+              </div>
+              <div class="karta-opcja" data-group="dostep" data-value="brak">
+                <span class="karta-ikona">🚫</span
+                ><span class="karta-tekst">Brak dostępu</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="krok" id="krok3">
+          <h2 class="krok-tytul">Dodatkowe <span>usługi</span></h2>
+          <p class="krok-podtytul">Możesz wybrać kilka opcji</p>
+          <div class="pole">
+            <div class="opcje-karty col3 opcje-multi">
+              <div
+                class="karta-opcja"
+                data-group="uslugi"
+                data-value="frezowanie"
+              >
+                <span class="karta-ikona">🔄</span>
+                <span class="karta-tekst">Frezowanie pnia</span>
+                <span class="karta-przyklad">+200 zł/pień</span>
+              </div>
+              <div class="karta-opcja" data-group="uslugi" data-value="wywoz">
+                <span class="karta-ikona">🚛</span>
+                <span class="karta-tekst">Wywóz odpadów</span>
+                <span class="karta-przyklad">+200 zł</span>
+              </div>
+              <div
+                class="karta-opcja"
+                data-group="uslugi"
+                data-value="alpinistyka"
+              >
+                <span class="karta-ikona">🧗</span>
+                <span class="karta-tekst">Alpinistyka</span>
+                <span class="karta-przyklad">+400 zł</span>
+              </div>
+              <div class="karta-opcja" data-group="uslugi" data-value="rebak">
+                <span class="karta-ikona">🪵</span>
+                <span class="karta-tekst">Rozdrabnianie gałęzi</span>
+                <span class="karta-przyklad">+150 zł</span>
+              </div>
+              <div
+                class="karta-opcja"
+                data-group="uslugi"
+                data-value="karczowanie"
+              >
+                <span class="karta-ikona">⛏️</span>
+                <span class="karta-tekst">Karczowanie korzeni</span>
+                <span class="karta-przyklad">+350 zł</span>
+              </div>
+              <div
+                class="karta-opcja"
+                data-group="uslugi"
+                data-value="uprzatanie"
+              >
+                <span class="karta-ikona">🧹</span>
+                <span class="karta-tekst">Uprzątnięcie terenu</span>
+                <span class="karta-przyklad">+150 zł</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="krok" id="krok4">
+          <h2 class="krok-tytul">Twoja <span>wycena</span></h2>
+          <div class="wynik-box">
+            <p class="wynik-etykieta">Szacunkowy koszt</p>
+            <span class="wynik-cena" id="wynikCena">— zł</span>
+            <p class="wynik-opis">
+              Wycena orientacyjna ±15%. Dokładną cenę ustalimy po bezpłatnych
+              oględzinach na miejscu.
+            </p>
+          </div>
+          <div class="pole">
+            <p class="pole-label">Zostaw kontakt — oddzwonimy</p>
+            <input
+              class="kalk-input"
+              type="text"
+              id="kalkImie"
+              placeholder="Imię i nazwisko"
+            />
+            <input
+              class="kalk-input"
+              type="tel"
+              id="kalkTel"
+              placeholder="Numer telefonu"
+            />
+            <input
+              class="kalk-input"
+              type="text"
+              id="kalkMiasto"
+              placeholder="Miejscowość"
+            />
+            <button
+              class="btn-glowny kalk-wyslij"
+              id="kalkWyslij"
+              type="button"
+              style="width: 100%; margin-top: 12px"
+            >
+              Wyślij zapytanie →
+            </button>
+            <p class="wynik-opis" style="margin-top: 8px">
+              Odpowiadamy w ciągu 24h.
+            </p>
+          </div>
+        </div>
+
+        <div class="nav-przyciski">
+          <button
+            id="przyciskWstecz"
+            class="btn-wstecz"
+            type="button"
+            style="display: none"
+          >
+            ← Wstecz
+          </button>
+          <button id="przyciskDalej" class="btn-dalej" type="button">
+            Dalej →
+          </button>
+        </div>
+      </div>
+
+      <div class="kalk-zdjecie">
+        <img
+          src="zdjecia/outlander-6x6-pro-2.jpeg.avif"
+          alt="Sprzęt do wycinki"
+        />
+        <div class="kalk-zdjecie-overlay">
+          <p class="kalk-zdjecie-kicker">Bezpłatna wycena</p>
+          <p class="kalk-zdjecie-tekst">
+            Przyjeżdżamy i wyceniamy bez żadnych zobowiązań.
+          </p>
+          <a href="tel:572063108" class="kalk-tel-link">📞 572 063 108</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-logo">SHARMA<span>WYCINKA</span></div>
+        <p class="footer-opis">Profesjonalna wycinka drzew w Małopolsce.</p>
+        <div class="footer-linki">
+          <a href="index.html#uslugi">Usługi</a>
+          <a href="index.html#realizacje">Realizacje</a>
+          <a href="index.html#faq">FAQ</a>
+          <a href="index.html#kontakt">Kontakt</a>
+        </div>
+        <p class="footer-copy">© 2027 Sharma Wycinka.</p>
+      </div>
+    </footer>
+
+    <a class="floating-call" href="tel:572063108">
+      <span class="floating-ikona">📞</span>
+      <span class="floating-tekst">Zadzwoń</span>
+    </a>
+
+    <script src="kalkulator.js"></script>
+  </body>
+</html>
